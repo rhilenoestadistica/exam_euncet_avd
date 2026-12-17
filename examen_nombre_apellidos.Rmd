@@ -1,0 +1,346 @@
+---
+pagetitle: "ANÁLISIS Y VISUALIZACIÓN DE DATOS"
+subject: "EXAMEN FINAL 1a CONV"
+output:
+  html_document: default
+  pdf_document:
+    latex_engine: xelatex
+    extra_dependencies: ["xcolor", "array", "enumitem"]
+geometry: margin=2cm
+---
+
+```{r, echo=FALSE, results="asis"}
+source("https://raw.githubusercontent.com/EasySportsApps/analisis-visualizacion-datos-euncet/main/examen_final_1a_conv/portada_examen_final_1a_conv.R", encoding = "UTF-8")
+```
+
+```{r, include=FALSE}
+calificacion <- NA
+```
+
+<!-- ▲▲▲▲▲▲▲▲▲▲▲▲ ARRIBA: CÓDIGO DEL PROFESOR (NO MODIFICAR) ▲▲▲▲▲▲▲▲▲▲▲▲ -->
+
+<!-- ▼▼▼▼▼▼▼▼▼▼▼▼ ABAJO: EJERCICIOS DEL EXAMEN (EMPIEZA AQUÍ) ▼▼▼▼▼▼▼▼▼▼▼▼ -->
+
+# Importante
+
+- Antes de empezar el examen, sustituye el texto `Nombre y apellidos` del siguiente fragmento de código de R por tu nombre y apellidos sin eliminar las comillas.
+
+```{r}
+nombre_estudiante <- "Nombre y apellidos"
+```
+
+- Seguidamente, elige si vas a realizar el examen con R o con Python y **utiliza el mismo lenguaje de programación en todos los ejercicios**. ¡Suerte!
+
+# Ejercicio 1 (5 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - En **R**, carga los paquetes `readr`, `dplyr`, `skimr`, `ggplot2`, `forcats`, `scales`, `ggstats` y `ggforce`.
+
+  - En **Python**, importa el paquete `pandas` con el alias `pd`, la función `skim()` del paquete `skimpy`, el paquete `seaborn` con el alias `sns`, el módulo `pyplot` del paquete `matplotlib` con el alias `plt`, el paquete `numpy` con el alias `np`, la función `norm` del módulo `stats` del paquete `scipy` y la función `t` del módulo `stats` del paquete `scipy` con el alias `t_student`.
+
+  - Si lo necesitas, puedes cargar o importar otros paquetes.
+
+  - Si algún paquete no está instalado en tu ordenador, se mostrará un error y deberás instalarlo desde la consola de R, **nunca dentro del archivo `.Rmd`**.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+# Ejercicio 2 (5 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Importa el conjunto de datos desde la URL <https://raw.githubusercontent.com/EasySportsApps/analisis-visualizacion-datos-euncet/main/examen_final_1a_conv/df_nba_wnba_exam.csv> y asígnalo al objeto `df`.
+
+  - Si lo prefieres, descarga el archivo CSV desde [GitHub](https://github.com/EasySportsApps/analisis-visualizacion-datos-euncet/blob/main/examen_final_1a_conv/df_nba_wnba_exam.csv) e impórtalo como un archivo local.
+
+  - Muestra las primeras observaciones del *dataframe* `df`.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+# Ejercicio 3 (10 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - En **R**, crea un nuevo objeto llamado `df_transformed`, asígnale el *dataframe* `df` con el operador de asignación `<-` y encadena las siete transformaciones que se indican a continuación mediante el operador de tubería `|>`.
+
+  - En **Python**, crea un nuevo objeto llamado `df_transformed`, asígnale el *dataframe* `df` con el operador de asignación `=` y encadena las siete transformaciones que se indican a continuación mediante la notación con punto, con toda la cadena entre paréntesis `()`.
+
+  - El orden de las siete transformaciones que debes encadenar es el siguiente:
+
+    1.  Crea la variable `age_corrected_years` (edad en años cumplidos corregidos) sumando $0.5$ a la variable `age_completed_years` (edad en años cumplidos).
+
+    2.  Crea la variable `height_cm` (altura en centímetros) multiplicando la variable `height_m` (altura en metros) por $100$.
+
+    3.  Selecciona las variables `league` (liga), `usa_player` (jugador estadounidense), `position` (posición de juego), `age_corrected_years` y `height_cm`, eliminando así el resto de variables.
+
+    4.  Convierte las variables `league`, `usa_player` y `position` a tipo categórico no ordenado (*factor* en **R**, *category* en **Python**).
+
+    5.  Convierte la variable `age_corrected_years` a tipo numérico (*numeric* en **R**, *float* en **Python**).
+
+    6.  Redondea la variable `height_cm` al número entero más próximo (función `round()` en **R**, método `.round()` en **Python**).
+
+    7.  Convierte la variable `height_cm` a tipo entero (*integer* en **R**, *int* en **Python**).
+
+  - Muestra las primeras observaciones del *dataframe* `df_transformed`.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+# Ejercicio 4 (10 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Explora el *dataframe* `df_transformed` con la función `skim()` para comprobar su estructura, el tipo de dato de sus variables, sus valores faltantes y sus medidas descriptivas.
+
+  - Si lo necesitas, puedes utilizar otras funciones para explorar los datos.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir de la salida obtenida, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Cuántas observaciones (filas) y variables (columnas) tiene el *dataframe* `df_transformed`?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** ¿Cuántas variables son de naturaleza categórica y cuántas de naturaleza cuantitativa?
+
+    **Respuesta:**
+
+  - **Pregunta 3:** ¿Qué variables presentan valores faltantes (*missings*) y cuántos tiene cada una?
+
+    **Respuesta:**
+
+  - **Pregunta 4:** ¿Cuáles son las categorías de la variable `league` (liga)?
+
+    **Respuesta:**
+
+  - **Pregunta 5:** ¿Cuáles son las categorías de la variable `usa_player` (jugador estadounidense)?
+
+    **Respuesta:**
+
+  - **Pregunta 6:** ¿Cuáles son las categorías de la variable `position` (posición de juego)?
+
+    **Respuesta:**
+
+  - **Pregunta 7:** ¿Cuántos jugadores hay en cada liga?
+
+    **Respuesta:**
+
+  - **Pregunta 8:** ¿Cuántos jugadores son estadounidenses y cuántos no?
+
+    **Respuesta:**
+
+  - **Pregunta 9:** ¿Cuáles son la mediana y el intervalo intercuartílico de la variable `age_corrected_years` (edad en años cumplidos corregidos)?
+
+    **Respuesta:**
+
+  - **Pregunta 10:** ¿Cuáles son la media y la desviación estándar de la variable `height_cm` (altura en centímetros)?
+
+    **Respuesta:**
+
+# Ejercicio 5 (10 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Representa gráficamente la relación entre las variables categóricas nominales `league` (liga) y `usa_player` (jugador estadounidense) con el gráfico que consideres más adecuado (los textos del gráfico pueden estar en inglés).
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir del gráfico obtenido, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Cómo se denomina el gráfico que has creado?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** Además del gráfico que has creado, ¿qué otro tipo de gráfico sería adecuado para representar la relación entre estas dos variables?
+
+    **Respuesta:**
+
+  - **Pregunta 3:** ¿Predominan los jugadores estadounidenses en ambas ligas?
+
+    **Respuesta:**
+
+  - **Pregunta 4:** ¿En qué liga es mayor el porcentaje de jugadores estadounidenses?
+
+    **Respuesta:**
+
+# Ejercicio 6 (10 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y resuelve el siguiente problema de probabilidad:
+
+  - En el conjunto de datos del examen, la variable `height_m` (altura en metros) de los jugadores de la NBA tiene una media poblacional de $\mu = 1.991 \text{ m}$ y una desviación estándar poblacional de $\sigma = 0.082 \text{ m}$.
+
+  - Según las estadísticas oficiales de la [NBA](https://www.nba.com/stats/player/201939/career), Stephen Curry mide $x = 1.880 \text{ m}$.
+
+  - Utilizando el modelo de probabilidad más adecuado, ¿cuál es la probabilidad de que un jugador de la NBA elegido al azar mida más que Stephen Curry?
+
+  - Redondea el resultado a cuatro decimales.
+
+  - Representa gráficamente la distribución de probabilidad, destacando los valores cuya probabilidad has calculado (los textos del gráfico pueden estar en inglés).
+
+  - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir de los resultados obtenidos, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Qué modelo de probabilidad has utilizado y por qué?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** Redacta la conclusión del problema.
+
+    **Respuesta:**
+
+# Ejercicio 7 (5 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Realiza un muestreo aleatorio estratificado con asignación fija utilizando el generador de números pseudoaleatorios Park-Miller.
+
+  - Utiliza el *dataframe* `df_transformed` como datos de origen.
+
+  - Utiliza la variable `league` (liga) como variable de estratificación.
+
+  - Fija la semilla de reproducibilidad en `2027`.
+
+  - Selecciona `50` jugadores de cada liga (NBA y WNBA).
+
+  - Asigna la muestra al objeto `df_transformed_sample`.
+
+  - Muestra las primeras observaciones del *dataframe* `df_transformed_sample`.
+
+  - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+# Ejercicio 8 (15 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - A partir del *dataframe* `df_transformed` calcula la diferencia de medias poblacionales de la variable `height_cm` (altura en centímetros) entre la subpoblación 1 de jugadores de la NBA y la subpoblación 0 de jugadoras de la WNBA (parámetro $\delta = \mu_1 - \mu_0$).
+
+  - A partir del *dataframe* `df_transformed_sample` calcula la diferencia de medias muestrales de la variable `height_cm` entre la submuestra 1 de jugadores de la NBA y la submuestra 0 de jugadoras de la WNBA (estadístico $d = \bar{x}_1 - \bar{x}_0$).
+
+  - A partir del *dataframe* `df_transformed_sample` calcula el intervalo de confianza del 95 % de la diferencia de medias poblacionales (parámetro $\delta = \mu_1 - \mu_0$) de la variable `height_cm` mediante el método de Wald para muestras grandes ($\text{IC 1-}\alpha\text{ de }\delta\text{:}$ $d \pm z_{\alpha/2} \times \widehat{SE}_d$).
+  
+  - Redondea las diferencias de medias y los límites del intervalo de confianza a dos decimales.
+
+  - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir de los resultados obtenidos, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Cuál es la diferencia de medias poblacionales de la altura entre la subpoblación de jugadores de la NBA y la subpoblación de jugadoras de la WNBA?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** ¿Cuál es la diferencia de medias muestrales de la altura entre la submuestra de jugadores de la NBA y la submuestra de jugadoras de la WNBA?
+
+    **Respuesta:**
+
+  - **Pregunta 3:** ¿Cuál es el intervalo de confianza del 95 % de la diferencia de medias poblacionales de la altura entre la subpoblación de jugadores de la NBA y la subpoblación de jugadoras de la WNBA?
+
+    **Respuesta:**
+
+# Ejercicio 9 (15 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Se mide la altura de un grupo independiente de 50 jugadores de la NBA (grupo 1) y de otro grupo independiente de 50 jugadoras de la WNBA (grupo 0).
+
+  - La diferencia observada entre las medias muestrales de los dos grupos ($d = \bar{x}_1 - \bar{x}_0$) es de $16.7 \text{ cm}$.
+
+  - La desviación estándar poblacional de la altura es conocida e igual en ambos grupos: $\sigma_1 = \sigma_0 = 8.3 \text{ cm}$.
+
+  - Los dos grupos son independientes y suficientemente grandes ($n_1 = n_0 = 50 \geq 30$).
+
+  - Contrasta si existe una diferencia estadísticamente significativa entre las alturas medias de los dos grupos con un nivel de significación de 0.05, a partir de la hipótesis nula $H_0: \delta = 0$ (la liga no modifica la altura) frente a la hipótesis alternativa $H_1: \delta \neq 0$:
+
+    - Calcula el estadístico de contraste $z_o$.
+
+    - Calcula el valor $p$ de la prueba bilateral.
+
+  - Redondea el estadístico de contraste a un decimal y el valor $p$ a tres decimales.
+
+  - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir de los resultados obtenidos, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Qué grupo tiene la altura media mayor, el de jugadores de la NBA (grupo 1) o el de jugadoras de la WNBA (grupo 0)?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** ¿Cuál es el valor del estadístico de contraste $z_o$?
+
+    **Respuesta:**
+
+  - **Pregunta 3:** ¿Es estadísticamente significativa la diferencia observada entre los dos grupos con un nivel de significación de 0.05? Interpreta el valor $p$.
+
+    **Respuesta:**
+
+  - **Pregunta 4:** ¿Por qué se puede utilizar la distribución normal estándar para calcular el valor $p$ aunque no se exija que la altura siga una distribución normal en las dos poblaciones?
+
+    **Respuesta:**
+
+# Ejercicio 10 (15 puntos)
+
+- Inserta un nuevo fragmento de código de R o Python y realiza lo siguiente:
+
+  - Se mide la edad en años de un grupo independiente de 10 jugadores de la NBA (grupo 1) y de otro grupo independiente de 10 jugadoras de la WNBA (grupo 0).
+
+  - La diferencia observada entre las medias muestrales de los dos grupos ($d = \bar{x}_1 - \bar{x}_0$) es de $-3.5$ años, con desviaciones estándar muestrales de $s_1 = 4.0$ años en la NBA y de $s_0 = 4.8$ años en la WNBA.
+
+  - Las edades siguen una distribución normal en las dos poblaciones, se supone que la desviación estándar poblacional es igual en ambos grupos y no se conoce su valor.
+
+  - Contrasta si existe una diferencia estadísticamente significativa entre las edades medias de los dos grupos con un nivel de significación de 0.05, a partir de la hipótesis nula $H_0: \delta = 0$ (la liga no modifica la edad):
+
+    - Calcula el estadístico de contraste $t_o$.
+
+    - Calcula el valor $p$ de la prueba bilateral.
+
+  - Redondea el estadístico de contraste a un decimal y el valor $p$ a tres decimales.
+
+  - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
+
+  - Comenta los pasos principales del código utilizando el símbolo `#`.
+
+<!-- INSERTA AQUÍ UN NUEVO FRAGMENTO DE CÓDIGO DE R O PYTHON -->
+
+- A partir de los resultados obtenidos, responde a las siguientes preguntas:
+
+  - **Pregunta 1:** ¿Cuál es la hipótesis alternativa $H_1$?
+
+    **Respuesta:**
+
+  - **Pregunta 2:** ¿Qué distribución de probabilidad has utilizado para calcular el valor $p$ y por qué?
+
+    **Respuesta:**
+
+  - **Pregunta 3:** ¿Cuál es el valor del estadístico de contraste $t_o$?
+
+    **Respuesta:**
+
+  - **Pregunta 4:** ¿Es estadísticamente significativa la diferencia observada entre los dos grupos con un nivel de significación de 0.05? Interpreta el valor $p$.
+
+    **Respuesta:**
