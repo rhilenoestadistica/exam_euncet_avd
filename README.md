@@ -1,1 +1,0 @@
-# exam_euncet_avd
