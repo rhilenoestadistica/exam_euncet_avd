@@ -185,8 +185,10 @@ nombre_estudiante <- "Nombre y apellidos"
 
   - Redondea el resultado a cuatro decimales.
 
-  - Representa gráficamente la distribución de probabilidad, destacando los valores cuya probabilidad has calculado (los textos del gráfico pueden estar en inglés).
+  - Guarda los valores de la distribución en un nuevo *dataframe* llamado `df_normal` para no sobrescribir el *dataframe* `df`.
 
+  - Representa gráficamente la distribución de probabilidad, destacando los valores cuya probabilidad has calculado (los textos del gráfico pueden estar en inglés).
+  
   - No vuelvas a cargar o importar los paquetes del Ejercicio 1.
 
   - Comenta los pasos principales del código utilizando el símbolo `#`.
